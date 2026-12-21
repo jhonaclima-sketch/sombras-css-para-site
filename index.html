@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sombras CSS para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>Sombras prontas para <span class="grad">copiar e colar</span></h1>
+        <p class="lead">36 sombras de CSS para cartões, botões, janelas e títulos — do toque suave ao neon. Veja o efeito ao vivo, clique em copiar e cole direto no seu <strong>style.css</strong>.</p>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">🌙 Escuro</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>36</b><span>sombras prontas</span></div>
+      <div class="stat"><b>6</b><span>categorias</span></div>
+      <div class="stat"><b>4</b><span>formatos de código</span></div>
+      <div class="stat"><b>1</b><span>gerador para criar a sua</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar" id="vitrine">
+    <div class="search-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input id="searchInput" type="search" placeholder="Buscar sombra… ex.: neon, cartão, botão" aria-label="Buscar sombra pelo nome ou uso">
+      </div>
+      <span class="seg-label" id="stageLabel">Fundo</span>
+      <div class="seg" role="group" aria-labelledby="stageLabel" id="stageSeg">
+        <button type="button" data-stage="auto" aria-pressed="true">Automático</button>
+        <button type="button" data-stage="light" aria-pressed="false">Claro</button>
+        <button type="button" data-stage="dark" aria-pressed="false">Escuro</button>
+      </div>
+      <div class="radius-ctl">
+        <label for="radiusRange">Cantos</label>
+        <input id="radiusRange" type="range" min="0" max="40" value="16" step="2" aria-label="Arredondamento dos cantos da prévia">
+        <output id="radiusOut">16px</output>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <p class="count" id="countText" aria-live="polite"></p>
+  </div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+
+    <div class="recent" id="recentBox">
+      <h2>Copiadas agora — toque para copiar de novo</h2>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+
+    <section class="block" id="gerador">
+      <h2>Gerador de sombra</h2>
+      <p class="sub">Crie a sua própria sombra mexendo nos controles — ou <strong>arraste a caixinha</strong> para posicionar a sombra com o dedo ou o mouse. O código muda na hora.</p>
+      <div class="panel">
+        <div class="presets" id="presets" aria-label="Modelos rápidos do gerador"></div>
+        <div class="gen">
+          <div>
+            <div class="gen-stage" id="genStage">
+              <div class="gen-box" id="genBox" role="img" aria-label="Prévia da sombra gerada. Arraste para mudar a posição da sombra.">Arraste-me</div>
+              <span class="hint">Arraste a caixa para mover a sombra</span>
+            </div>
+            <div class="gen-row" style="margin-top:14px">
+              <span class="seg-label">Fundo da prévia</span>
+              <div class="seg" id="genStageSeg" role="group" aria-label="Fundo da prévia do gerador">
+                <button type="button" data-gstage="light" aria-pressed="true">Claro</button>
+                <button type="button" data-gstage="dark" aria-pressed="false">Escuro</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ctl"><div class="ctl-head"><label for="gx">Deslocamento X (lado)</label><output id="gxOut"></output></div>
+              <input id="gx" type="range" min="-50" max="50" value="0"></div>
+            <div class="ctl"><div class="ctl-head"><label for="gy">Deslocamento Y (altura)</label><output id="gyOut"></output></div>
+              <input id="gy" type="range" min="-50" max="50" value="14"></div>
+            <div class="ctl"><div class="ctl-head"><label for="gblur">Desfoque (blur)</label><output id="gblurOut"></output></div>
+              <input id="gblur" type="range" min="0" max="90" value="30"></div>
+            <div class="ctl"><div class="ctl-head"><label for="gspread">Expansão (spread)</label><output id="gspreadOut"></output></div>
+              <input id="gspread" type="range" min="-25" max="40" value="-6"></div>
+            <div class="ctl"><div class="ctl-head"><label for="gop">Força da cor (opacidade)</label><output id="gopOut"></output></div>
+              <input id="gop" type="range" min="0" max="100" value="28"></div>
+            <div class="gen-row">
+              <label class="color-ctl">Cor <input id="gcolor" type="color" value="#1e293b" aria-label="Cor da sombra"></label>
+              <label class="switch"><input id="ginset" type="checkbox"> Sombra interna (inset)</label>
+            </div>
+            <div class="gen-code" id="genCode"></div>
+            <div class="gen-actions">
+              <button class="btn primary" id="genCopy" type="button" style="flex:1 1 160px">Copiar CSS</button>
+              <button class="btn" id="genCopyClass" type="button" style="flex:1 1 160px">Copiar classe completa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="como-usar">
+      <h2>Como ler uma sombra</h2>
+      <p class="sub">Toda sombra de caixa segue a mesma ordem de valores. Entendendo cada parte, você ajusta qualquer modelo desta página do seu jeito:</p>
+      <div class="panel">
+        <div class="anatomy-code"><span class="prop">box-shadow:</span> <span class="p1">0</span> <span class="p2">12px</span> <span class="p3">32px</span> <span class="p4">-8px</span> <span class="p5">rgba(15, 23, 42, 0.18)</span>;</div>
+        <div class="legend">
+          <div><b><span class="dot" style="background:#fda4af"></span>1º valor — X</b><p>Move a sombra para os lados. Positivo vai para a direita, negativo para a esquerda. <code>0</code> deixa centralizada.</p></div>
+          <div><b><span class="dot" style="background:#fdba74"></span>2º valor — Y</b><p>Move para cima ou para baixo. Positivo desce (efeito de luz vindo de cima, o mais comum).</p></div>
+          <div><b><span class="dot" style="background:#fde68a"></span>3º valor — desfoque</b><p>Quanto maior, mais espalhada e suave a sombra fica. <code>0</code> deixa a borda dura e marcada.</p></div>
+          <div><b><span class="dot" style="background:#86efac"></span>4º valor — expansão</b><p>Aumenta ou encolhe a sombra antes do desfoque. Negativo deixa a sombra mais discreta e elegante.</p></div>
+          <div><b><span class="dot" style="background:#93c5fd"></span>Cor</b><p>Use <code>rgba()</code>: o último número é a transparência. Sombra preta pura costuma ficar pesada demais.</p></div>
+          <div><b><span class="dot" style="background:#c4b5fd"></span>inset (opcional)</b><p>Escrevendo <code>inset</code> no começo, a sombra vai para dentro do elemento — ótimo para campos e botões pressionados.</p></div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Escolha e copie</h3><p>Na vitrine, clique em <strong>Copiar CSS</strong> na sombra que você gostou — ou em <strong>Ver código</strong> para pegar a classe completa já pronta.</p></div>
+        <div class="step"><div class="num">2</div><h3>Cole no seu CSS</h3><p>Cole dentro da regra do elemento, por exemplo em <code>.card { … }</code> ou <code>.botao { … }</code>, no seu arquivo <code>style.css</code>.</p></div>
+        <div class="step"><div class="num">3</div><h3>Ajuste ao seu gosto</h3><p>Quer mais leve? Diminua o último número do <code>rgba()</code>. Quer mais alta? Aumente o Y e o desfoque. Teste no gerador acima.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Dicas de quem usa todo dia</h2>
+      <p class="sub">Quatro truques simples que deixam qualquer site com cara profissional:</p>
+      <div class="tips">
+        <div class="tip"><h3>Combine duas camadas</h3><p>Separe sombras por vírgula para um efeito mais real: uma curtinha e marcada + outra larga e suave. Vários modelos da vitrine já fazem isso.</p></div>
+        <div class="tip"><h3>Levante ao passar o mouse</h3><p>Some <code>transition: box-shadow .3s, transform .3s;</code> e, no <code>:hover</code>, uma sombra maior com <code>transform: translateY(-4px)</code>. O cartão parece flutuar.</p></div>
+        <div class="tip"><h3>Sombra colorida em botão</h3><p>Botão azul com sombra azul transparente (<code>rgba(37,99,235,.45)</code>) fica muito mais bonito que sombra cinza. Veja a categoria Coloridas.</p></div>
+        <div class="tip"><h3>Texto também tem sombra</h3><p>Para títulos use <code>text-shadow</code> (sem expansão). Sobre foto, uma sombra suave atrás do texto melhora muito a leitura.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Feita para você reutilizar nos seus sites — copie quantas quiser, sem pedir permissão. 💜</footer>
+</div>
+
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle"></h2>
+        <p class="use" id="modalUse"></p>
+      </div>
+      <button class="close" id="modalClose" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-stage stage light" id="modalStage"></div>
+    <div class="stage-switch">
+      <div class="seg" id="modalStageSeg" role="group" aria-label="Fundo da prévia ampliada">
+        <button type="button" data-mstage="light" aria-pressed="true">Claro</button>
+        <button type="button" data-mstage="dark" aria-pressed="false">Escuro</button>
+        <button type="button" data-mstage="color" aria-pressed="false">Colorido</button>
+      </div>
+    </div>
+    <div id="modalVariants"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
